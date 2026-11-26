@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Koya AI — Learn in Any Language</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Identity Services for real Continue with Google -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <main class="app-shell">
+        <!-- Landing Page -->
+        <section class="landing" id="landingPg" aria-label="Welcome to Koya AI">
+            <div class="landing-hero">
+                <div class="top-bar">
+                    <h1 class="logo">Koya<span>AI</span></h1>
+                    <div class="lang-picker">
+                        <label for="preferredLang">Learn in:</label>
+                        <select id="preferredLang" aria-label="Preferred learning language">
+                            <option value="en" selected>English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="ar">العربية</option>
+                            <option value="hi">हिन्दी</option>
+                            <option value="yo">Yorùbá</option>
+                            <option value="ig">Igbo</option>
+                            <option value="ha">Hausa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="hero-copy">
+                    <span class="badge">• Multilingual AI Tutor</span>
+                    <h2>Master any subject in the language you think best.</h2>
+                    <p>
+                        Ask questions, break down tough concepts, and practice lessons in your
+                        preferred language—without language barriers holding back your learning.
+                    </p>
+                    <div class="hero-actions">
+                        <button type="button" class="btn-primary" id="getStartedBtn" onclick="start()">
+                            Get Started
+                        </button>
+                        <button type="button" class="btn-secondary" id="openSignupBtn" onclick="sign()">
+                            Create Free Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="landing-preview" aria-label="Sample multilingual lesson preview">
+                <div class="preview-card">
+                    <p class="preview-tag">Live Translation &amp; Tutoring</p>
+                    <p class="preview-q">"Explain photosynthesis simply."</p>
+                    <p class="preview-a" id="heroSampleText">
+                        Plants use sunlight, water, and carbon dioxide to make food and release oxygen.
+                    </p>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Login Page -->
+        <section class="auth-card" id="login-pg" aria-label="Log in" hidden>
+            <button type="button" class="back-link" onclick="goHome()">← Back to Home</button>
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Log in to continue your Koya AI study session.</p>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    />
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="••••••••"
+                        autocomplete="current-password"
+                        required
+                    />
+                </div>
+
+                <div class="form-row">
+                    <a href="#reset" id="forgotPasswordLink">Forgot password?</a>
+                    <button type="button" class="link-btn" onclick="sign()">New to Koya AI?</button>
+                </div>
+
+                <button type="submit" class="btn-primary full-width" id="loginSubmitBtn">
+                    Submit
+                </button>
+            </form>
+
+            <div class="loader" id="loaderId" role="status" aria-label="Signing in"></div>
+            <p class="status-msg" id="authStatus" aria-live="polite"></p>
+        </section>
+
+        <!-- Sign Up / Create Account Page -->
+        <section class="auth-card" id="sign-in" aria-label="Create an account" hidden>
+            <button type="button" class="back-link" onclick="goHome()">← Back to Home</button>
+            <h1 class="auth-title">Create an Account</h1>
+            <p class="auth-subtitle">Start learning in your language in seconds.</p>
+
+            <form id="signupForm" novalidate>
+                <div class="field">
+                    <label for="signupName">User name</label>
+                    <input
+                        type="text"
+                        id="signupName"
+                        name="name"
+                        placeholder="John Doe"
+                        autocomplete="name"
+                        required
+                    />
+                </div>
+
+                <div class="field">
+                    <label for="signupEmail">Email</label>
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    />
+                </div>
+
+                <div class="field">
+                    <label for="signupPassword">Password</label>
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        name="password"
+                        placeholder="At least 6 characters"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required
+                    />
+                </div>
+
+                <button type="submit" class="btn-primary full-width" id="createAccountBtn">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <!-- Container where Google Identity Services renders the official button -->
+            <div id="googleButtonContainer" class="google-slot"></div>
+
+            <!-- Fallback custom button in case GIS hasn't loaded yet -->
+            <button type="button" class="google-btn" id="googleSignInBtn">
+                <img src="googlelogo.jpg" alt="Google" width="20" height="20" />
+                <span>Continue with Google</span>
+            </button>
+
+            <p class="switch-auth">
+                Already have an account?
+                <button type="button" class="link-btn" onclick="start()">Log in</button>
+            </p>
+            <p class="status-msg" id="signupStatus" aria-live="polite"></p>
+        </section>
+
+        <!-- Home page section -->
+         <section class="home-sec" id="main-pg" aria-label="Home section">
+            <h1 class="logo">Koya<span>AI</span></h1>
+         </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
