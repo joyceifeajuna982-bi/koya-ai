@@ -62,7 +62,7 @@ function enterDashboard(user) {
     document.getElementById('tutorLanguage').value =
     user.language;
 
-    showPage('dashboard');
+    showPage('dashboard')
 }
 
 function logout() {
